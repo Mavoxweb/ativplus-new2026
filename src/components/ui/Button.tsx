@@ -46,23 +46,36 @@ export function Button({
     rightIcon,
     fullWidth = false,
     className = '',
+    type = 'button',
+    disabled,
+    onClick,
     ...rest
 }: ButtonProps) {
+    const classes = [
+        'inline-flex items-center justify-center',
+        'cursor-pointer select-none transition-all duration-200',
+        'tracking-wide uppercase',
+        variantClasses[variant],
+        sizeClasses[size],
+        fullWidth ? 'w-full' : '',
+        disabled ? 'opacity-60 cursor-not-allowed pointer-events-none' : '',
+        className,
+    ]
+        .filter(Boolean)
+        .join(' ')
+
     return (
         <motion.button
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.97 }}
+            whileHover={disabled ? {} : { scale: 1.04 }}
+            whileTap={disabled ? {} : { scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-            className={[
-                'inline-flex items-center justify-center',
-                'cursor-pointer select-none transition-all duration-200',
-                'tracking-wide uppercase',
-                variantClasses[variant],
-                sizeClasses[size],
-                fullWidth ? 'w-full' : '',
-                className,
-            ].join(' ')}
-            {...(rest as React.ComponentProps<typeof motion.button>)}
+            className={classes}
+            type={type}
+            disabled={disabled}
+            onClick={onClick as React.MouseEventHandler<HTMLButtonElement>}
+            aria-disabled={disabled}
+            // Resto das props HTML nativas (sem duplicar as já extraídas)
+            {...(rest as Record<string, unknown>)}
         >
             {leftIcon && <span className="shrink-0">{leftIcon}</span>}
             {children}

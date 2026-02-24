@@ -2,10 +2,8 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Container } from '../components/ui/Container'
-import { SectionTitle } from '../components/ui/SectionTitle'
 import { PRODUCTS, CATEGORIES } from '../data/products'
-import type { ProductCategory } from '../types/Product'
-import type { Product } from '../types/Product'
+import type { ProductCategory, Product } from '../types/Product'
 
 /** Card de produto para a grade */
 function ProductCard({ product }: { product: Product }) {

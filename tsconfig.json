@@ -15,10 +15,16 @@
         "isolatedModules": true,
         "noEmit": true,
         "jsx": "react-jsx",
+        /* Strict mode completo */
         "strict": true,
+        "noImplicitAny": true,
+        "strictNullChecks": true,
+        "strictFunctionTypes": true,
+        /* Variáveis e parâmetros não utilizados — bloqueia o build */
         "noUnusedLocals": true,
         "noUnusedParameters": true,
         "noFallthroughCasesInSwitch": true,
+        /* Paths */
         "baseUrl": ".",
         "paths": {
             "@/*": [

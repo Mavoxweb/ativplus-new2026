@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useScrolled } from '../../hooks/useScrolled'
 import { Button } from '../ui/Button'
@@ -19,7 +19,6 @@ const NAV_LINKS = [
 export function Header() {
     const scrolled = useScrolled(60)
     const [open, setOpen] = useState(false)
-    const { pathname } = useLocation()
 
     // Fecha o menu mobile ao mudar de rota
     const handleNav = () => setOpen(false)

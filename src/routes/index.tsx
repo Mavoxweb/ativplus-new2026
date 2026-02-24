@@ -3,6 +3,7 @@ import {
     createBrowserRouter,
     Outlet,
     ScrollRestoration,
+    useLocation,
 } from 'react-router-dom'
 import { Header } from '../components/layout/Header'
 import { Footer } from '../components/layout/Footer'
@@ -32,6 +33,8 @@ function PageLoader() {
 
 /** Layout raiz: Header + conteúdo animado + Footer */
 function RootLayout() {
+    const location = useLocation()
+
     return (
         <>
             <ScrollRestoration />
